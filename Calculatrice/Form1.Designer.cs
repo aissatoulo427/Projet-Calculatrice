@@ -35,46 +35,62 @@
             // 
             // displayTextBox
             // 
-            displayTextBox.BackColor = Color.Black;
-            displayTextBox.Font = new Font("Segoe UI", 26F);
+            displayTextBox.BackColor = Color.FromArgb(30, 30, 30);
+            displayTextBox.Font = new Font("Segoe UI", 32F, FontStyle.Bold);
             displayTextBox.ForeColor = Color.White;
-            displayTextBox.Location = new Point(3, 12);
+            displayTextBox.Location = new Point(10, 15);
             displayTextBox.Name = "displayTextBox";
             displayTextBox.ReadOnly = true;
-            displayTextBox.Size = new Size(329, 54);
+            displayTextBox.Size = new Size(355, 65);
             displayTextBox.TabIndex = 0;
             displayTextBox.Text = "0";
             displayTextBox.TextAlign = HorizontalAlignment.Right;
+            displayTextBox.BorderStyle = BorderStyle.None;
+            displayTextBox.Margin = new Padding(5);
             // 
             // buttonPanel
             // 
-            buttonPanel.BackColor = SystemColors.Control;
+            buttonPanel.BackColor = Color.FromArgb(45, 45, 45);
             buttonPanel.ColumnCount = 4;
             buttonPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             buttonPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             buttonPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             buttonPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            buttonPanel.Controls.Add(neuf, 0, 0);
-            buttonPanel.Controls.Add(huit, 1, 0);
-            buttonPanel.Controls.Add(sept, 2, 0);
-            buttonPanel.Controls.Add(Addition, 3, 0);
-            buttonPanel.Controls.Add(soustraction, 3, 1);
-            buttonPanel.Controls.Add(multilication, 3, 2);
-            buttonPanel.Controls.Add(division, 3, 3);
-            buttonPanel.Controls.Add(egale, 3, 4);
-            buttonPanel.Controls.Add(quatre, 2, 1);
-            buttonPanel.Controls.Add(un, 2, 2);
-            buttonPanel.Controls.Add(supprimer, 2, 3);
-            buttonPanel.Controls.Add(virgule, 2, 4);
-            buttonPanel.Controls.Add(cinq, 1, 1);
-            buttonPanel.Controls.Add(deux, 1, 2);
-            buttonPanel.Controls.Add(signe, 1, 3);
-            buttonPanel.Controls.Add(six, 0, 1);
-            buttonPanel.Controls.Add(trois, 0, 2);
-            buttonPanel.Controls.Add(zero, 0, 3);
-            buttonPanel.Controls.Add(Pourcentage, 1, 4);
-            buttonPanel.Controls.Add(quitter, 0, 4);
-            buttonPanel.Location = new Point(3, 108);
+            buttonPanel.Padding = new Padding(8);
+            buttonPanel.ColumnStyles[0].Width = 25F;
+            buttonPanel.ColumnStyles[1].Width = 25F;
+            buttonPanel.ColumnStyles[2].Width = 25F;
+            buttonPanel.ColumnStyles[3].Width = 25F;
+            // Row 0: x  ac  %  /
+            buttonPanel.Controls.Add(supprimer, 0, 0);    // x (Clear)
+            buttonPanel.Controls.Add(quitter, 1, 0);      // ac (Quit)
+            buttonPanel.Controls.Add(Pourcentage, 2, 0);  // %
+            buttonPanel.Controls.Add(division, 3, 0);     // /
+
+            // Row 1: 7  8  9  x (multiplication)
+            buttonPanel.Controls.Add(sept, 0, 1);         // 7
+            buttonPanel.Controls.Add(huit, 1, 1);         // 8
+            buttonPanel.Controls.Add(neuf, 2, 1);         // 9
+            buttonPanel.Controls.Add(multilication, 3, 1); // x (*)
+
+            // Row 2: 4  5  6  -
+            buttonPanel.Controls.Add(quatre, 0, 2);       // 4
+            buttonPanel.Controls.Add(cinq, 1, 2);         // 5
+            buttonPanel.Controls.Add(six, 2, 2);          // 6
+            buttonPanel.Controls.Add(soustraction, 3, 2); // -
+
+            // Row 3: 1  2  3  +
+            buttonPanel.Controls.Add(un, 0, 3);           // 1
+            buttonPanel.Controls.Add(deux, 1, 3);         // 2
+            buttonPanel.Controls.Add(trois, 2, 3);        // 3
+            buttonPanel.Controls.Add(Addition, 3, 3);     // +
+
+            // Row 4: +/-  0  ,  =
+            buttonPanel.Controls.Add(signe, 0, 4);        // +/-
+            buttonPanel.Controls.Add(zero, 1, 4);         // 0
+            buttonPanel.Controls.Add(virgule, 2, 4);      // ,
+            buttonPanel.Controls.Add(egale, 3, 4);        // =
+            buttonPanel.Location = new Point(10, 95);
             buttonPanel.Name = "buttonPanel";
             buttonPanel.RowCount = 5;
             buttonPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
@@ -82,7 +98,7 @@
             buttonPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
             buttonPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
             buttonPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
-            buttonPanel.Size = new Size(340, 402);
+            buttonPanel.Size = new Size(355, 410);
             buttonPanel.TabIndex = 1;
             //buttonPanel.Paint += buttonPanel_Paint;
             // 
@@ -90,30 +106,48 @@
             // 
             neuf.Location = new Point(3, 3);
             neuf.Name = "neuf";
-            neuf.Size = new Size(79, 74);
+            neuf.Size = new Size(75, 70);
             neuf.TabIndex = 0;
             neuf.Text = "9";
-            neuf.UseVisualStyleBackColor = true;
+            neuf.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            neuf.BackColor = Color.FromArgb(60, 60, 60);
+            neuf.ForeColor = Color.White;
+            neuf.FlatStyle = FlatStyle.Flat;
+            neuf.FlatAppearance.BorderSize = 0;
+            neuf.FlatAppearance.MouseOverBackColor = Color.FromArgb(80, 80, 80);
+            neuf.UseVisualStyleBackColor = false;
             neuf.Click += button1_Click;
             // 
             // huit
             // 
             huit.Location = new Point(88, 3);
             huit.Name = "huit";
-            huit.Size = new Size(79, 72);
+            huit.Size = new Size(75, 70);
             huit.TabIndex = 1;
             huit.Text = "8";
-            huit.UseVisualStyleBackColor = true;
+            huit.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            huit.BackColor = Color.FromArgb(60, 60, 60);
+            huit.ForeColor = Color.White;
+            huit.FlatStyle = FlatStyle.Flat;
+            huit.FlatAppearance.BorderSize = 0;
+            huit.FlatAppearance.MouseOverBackColor = Color.FromArgb(80, 80, 80);
+            huit.UseVisualStyleBackColor = false;
             huit.Click += button2_Click;
             // 
             // sept
             // 
             sept.Location = new Point(173, 3);
             sept.Name = "sept";
-            sept.Size = new Size(79, 74);
+            sept.Size = new Size(75, 70);
             sept.TabIndex = 2;
             sept.Text = "7";
-            sept.UseVisualStyleBackColor = true;
+            sept.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            sept.BackColor = Color.FromArgb(60, 60, 60);
+            sept.ForeColor = Color.White;
+            sept.FlatStyle = FlatStyle.Flat;
+            sept.FlatAppearance.BorderSize = 0;
+            sept.FlatAppearance.MouseOverBackColor = Color.FromArgb(80, 80, 80);
+            sept.UseVisualStyleBackColor = false;
             sept.Click += button3_Click;
             // 
             // Addition
@@ -250,7 +284,7 @@
             quitter.Name = "quitter";
             quitter.Size = new Size(79, 76);
             quitter.TabIndex = 15;
-            quitter.Text = "Quitter";
+            quitter.Text = "AC";
             quitter.UseVisualStyleBackColor = true;
             quitter.Click += button16_Click;
             // 
@@ -293,13 +327,42 @@
             Pourcentage.Text = "%";
             Pourcentage.UseVisualStyleBackColor = true;
             Pourcentage.Click += button20_Click;
+
+            // Appliquer les styles
+            StyleNumberButton(neuf);
+            StyleNumberButton(huit);
+            StyleNumberButton(sept);
+            StyleNumberButton(quatre);
+            StyleNumberButton(cinq);
+            StyleNumberButton(six);
+            StyleNumberButton(un);
+            StyleNumberButton(deux);
+            StyleNumberButton(trois);
+            StyleNumberButton(zero);
+
+            StyleOperatorButton(Addition);
+            StyleOperatorButton(soustraction);
+            StyleOperatorButton(multilication);
+            StyleOperatorButton(division);
+            StyleOperatorButton(egale);
+
+            StyleFunctionButton(supprimer);
+            StyleFunctionButton(quitter);
+            StyleFunctionButton(Pourcentage);
+            StyleFunctionButton(virgule);
+            StyleFunctionButton(signe);
             // 
             // Calculatri
             // 
-            ClientSize = new Size(344, 511);
+            ClientSize = new Size(375, 520);
+            BackColor = Color.FromArgb(35, 35, 35);
             Controls.Add(displayTextBox);
             Controls.Add(buttonPanel);
             Name = "Calculatri";
+            Text = "Calculatrice";
+            Font = new Font("Segoe UI", 10F);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
             buttonPanel.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
@@ -330,5 +393,39 @@
         private Button trois;
         private Button zero;
         private Button Pourcentage;
+
+        private void StyleNumberButton(Button btn)
+        {
+            btn.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            btn.BackColor = Color.FromArgb(60, 60, 60);
+            btn.ForeColor = Color.White;
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 0;
+            btn.FlatAppearance.MouseOverBackColor = Color.FromArgb(80, 80, 80);
+            btn.UseVisualStyleBackColor = false;
+        }
+
+        private void StyleOperatorButton(Button btn)
+        {
+            btn.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            btn.BackColor = Color.FromArgb(255, 107, 53);
+            btn.ForeColor = Color.White;
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 0;
+            btn.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 140, 80);
+            btn.UseVisualStyleBackColor = false;
+        }
+
+        private void StyleFunctionButton(Button btn)
+        {
+            btn.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            btn.BackColor = Color.FromArgb(100, 100, 100);
+            btn.ForeColor = Color.White;
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 0;
+            btn.FlatAppearance.MouseOverBackColor = Color.FromArgb(120, 120, 120);
+            btn.UseVisualStyleBackColor = false;
+        }
     }
 }
+
