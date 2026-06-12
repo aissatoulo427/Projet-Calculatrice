@@ -6,6 +6,7 @@ namespace Calculatrice
         private double secondOperand = 0;
         private string operation = string.Empty;
         private bool isNewInput = true;
+        private string currentInput = string.Empty;  // Garde la saisie actuelle du nombre
 
         public Calculatri()
         {
@@ -113,28 +114,35 @@ namespace Calculatrice
 
         private void button20_Click(object sender, EventArgs e)
         {
-            ApplyPercentage();
-           
+            SetOperation("%");
         }
 
         private void AppendNumber(string number)
         {
-            if (isNewInput)
+            currentInput += number;
+
+            if (!string.IsNullOrEmpty(operation))
             {
-                displayTextBox.Text = number;
-                isNewInput = false;
+                // Afficher: firstOperand + operation + currentInput
+                displayTextBox.Text = firstOperand.ToString() + operation + currentInput;
             }
             else
             {
-                displayTextBox.Text += number;
+                // Pas d'opération encore, afficher juste le nombre
+                displayTextBox.Text = currentInput;
             }
         }
 
         private void SetOperation(string op)
         {
-            if (double.TryParse(displayTextBox.Text, out firstOperand))
+            if (double.TryParse(currentInput, out firstOperand) || currentInput == "")
             {
+                if (currentInput == "")
+                    firstOperand = 0;
+
                 operation = op;
+                currentInput = "";
+                displayTextBox.Text = firstOperand.ToString() + op;
                 isNewInput = true;
             }
         }
@@ -145,12 +153,13 @@ namespace Calculatrice
             firstOperand = 0;
             secondOperand = 0;
             operation = string.Empty;
+            currentInput = string.Empty;
             isNewInput = true;
         }
 
         private void CalculateResult()
         {
-            if (double.TryParse(displayTextBox.Text, out secondOperand))
+            if (!string.IsNullOrEmpty(operation) && double.TryParse(currentInput, out secondOperand))
             {
                 double result = 0;
 
@@ -177,36 +186,74 @@ namespace Calculatrice
                             return;
                         }
                         break;
+                    case "%":
+                        if (secondOperand != 0)
+                        {
+                            result = firstOperand % secondOperand;
+                        }
+                        else
+                        {
+                            MessageBox.Show("Modulo par zéro non autorisé !");
+                            Clear();
+                            return;
+                        }
+                        break;
                 }
 
                 displayTextBox.Text = result.ToString();
+                currentInput = result.ToString();
+                firstOperand = result;
+                operation = string.Empty;
                 isNewInput = true;
             }
         }
 
         private void AppendComma()
         {
-            if (!displayTextBox.Text.Contains(","))
+            if (!currentInput.Contains(","))
             {
-                displayTextBox.Text += ",";
+                currentInput += ",";
+
+                if (!string.IsNullOrEmpty(operation))
+                {
+                    displayTextBox.Text = firstOperand.ToString() + operation + currentInput;
+                }
+                else
+                {
+                    displayTextBox.Text = currentInput;
+                }
             }
         }
 
         private void ApplyPercentage()
         {
-            if (double.TryParse(displayTextBox.Text, out double value))
-            {
-                value /= 100;
-                displayTextBox.Text = value.ToString();
-            }
+            // Cette fonction n'est plus utilisée
+            // Le modulo est maintenant géré par SetOperation("%") et CalculateResult()
         }
 
         private void ToggleSign()
         {
-            if (double.TryParse(displayTextBox.Text, out double value))
+            if (!string.IsNullOrEmpty(currentInput))
             {
-                value = -value;
-                displayTextBox.Text = value.ToString();
+                if (double.TryParse(currentInput, out double value))
+                {
+                    currentInput = (-value).ToString();
+
+                    if (!string.IsNullOrEmpty(operation))
+                    {
+                        displayTextBox.Text = firstOperand.ToString() + operation + currentInput;
+                    }
+                    else
+                    {
+                        displayTextBox.Text = currentInput;
+                    }
+                }
+            }
+            else if (!string.IsNullOrEmpty(operation))
+            {
+                // Si on change le signe du premier opérande après l'opérateur
+                firstOperand = -firstOperand;
+                displayTextBox.Text = firstOperand.ToString() + operation;
             }
         }
     }
